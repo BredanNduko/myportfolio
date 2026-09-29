@@ -49,10 +49,11 @@ jobs:
 
       # The production bundle (client + Nitro server) is what deployment consumes,
       # so failing the job when it is missing keeps a broken build from shipping.
+      # The Nitro vercel preset writes to .vercel/output, not .output.
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
           name: build-output
-          path: .output
+          path: .vercel/output
           retention-days: 7
           if-no-files-found: error

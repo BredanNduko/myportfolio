@@ -1,8 +1,8 @@
 {
   "buildCommand": "npm run build",
   "framework": null,
-  "outputDirectory": ".output",
-"env": {
+  "outputDirectory": ".vercel/output",
+  "env": {
     "NODE_ENV": "development"
   }
 }
