@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ProfileLinks } from "@/components/site/profile-links";
 import { Skills } from "@/components/site/skills";
 import { journey, profile } from "@/data/profile";
 import { seo } from "@/lib/seo";
@@ -37,6 +38,7 @@ function About() {
               by building projects. Several of the sites here are for organisations in Kenya.
             </p>
           </div>
+          <ProfileLinks />
         </div>
         {profile.photo && (
           <img src={profile.photo.src} alt={profile.photo.alt} width={900} height={1100} />

@@ -3,6 +3,7 @@ import { ArrowRight, Download } from "lucide-react";
 import { facts, profile } from "@/data/profile";
 import { getProject } from "@/data/projects";
 import { HyacinthEdge } from "./hyacinth-edge";
+import { ProfileLinks } from "./profile-links";
 import { RisingText } from "./rising-text";
 import { ShotImage } from "./shot";
 
@@ -53,6 +54,7 @@ export function Hero() {
               Download CV
             </a>
           </div>
+          <ProfileLinks />
         </div>
         {profile.photo ? (
           <img

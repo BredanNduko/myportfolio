@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Download, ExternalLink } from "lucide-react";
+import { ProfileLinks } from "@/components/site/profile-links";
 import { profile } from "@/data/profile";
 import { seo } from "@/lib/seo";
 
@@ -29,6 +30,7 @@ function Cv() {
             Open in a new tab
           </a>
         </div>
+        <ProfileLinks />
       </header>
       <div className="shell cv-pages">
         <img
