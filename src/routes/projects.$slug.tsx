@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { Gallery } from "@/components/site/gallery";
 import { ShotImage } from "@/components/site/shot";
-import { getProject, nextProject } from "@/data/projects";
+import { getProject, isDemo, nextProject } from "@/data/projects";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -45,7 +45,7 @@ function ProjectPage() {
               rel="noreferrer"
               className="button button-deep"
             >
-              Visit {project.live.label}
+              {isDemo(project.live.url) ? "Try it in your browser" : `Visit ${project.live.label}`}
               <ArrowUpRight aria-hidden="true" />
             </a>
           )}

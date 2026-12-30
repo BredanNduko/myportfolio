@@ -27,8 +27,8 @@ function Home() {
         <div className="section-head">
           <h2>Things I’ve built</h2>
           <p className="lead">
-            Pick one to open it. Each has its own page with real screens, how it works, and a link
-            to the code or the live site.
+            Pick one to open it. Each has its own page with real screens and how it works, and you
+            can try it yourself.
           </p>
         </div>
         <WorkAccordion />

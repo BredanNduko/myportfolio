@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head><script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>net-cat</title>
+    <meta name="description" content="A group chat server written in Go. Try it in your browser." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f3135'/><path d='m8 10 6 6-6 6M17 22h8' fill='none' stroke='white' stroke-width='3'/></svg>" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .terminals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1rem; }
+      .terminal { display: grid; grid-template-rows: auto 22rem auto; border-radius: 0.75rem; overflow: hidden; background: var(--screen); color: var(--screen-text); }
+      .terminal header { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; padding: 0 0.5rem 0 1rem; background: #1f2124; font: 0.9375rem var(--mono); }
+      .terminal header button { min-height: 2.25rem; background: none; color: #fff; text-decoration: underline; font-weight: 500; }
+      .terminal header button:hover { background: #3c3f45 !important; }
+      .terminal pre { overflow: auto; padding: 0.875rem 1rem; font: 0.8125rem/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+      .terminal form { display: flex; border-top: 1px solid #55585e; }
+      .terminal input { border: 0; border-radius: 0; background: none; color: #fff; font: 1rem var(--mono); min-height: 3.25rem; padding-left: 1rem; }
+      .terminal input::placeholder { color: #a9adb4; }
+      .terminal form button { border-radius: 0; }
+      .terminal :focus-visible { outline-color: #fff; outline-offset: -3px; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="intro">
+        <h1>net-cat</h1>
+        <p>A group chat server for the terminal, written in Go by Luiz Were and me. The real server is running inside this page, and each box is one person connected to it. Name them, then talk.</p>
+        <p>On a computer you would run the server and join with <code>nc localhost 8989</code>. <a href="https://github.com/BredanNduko/net-cat">See the code</a></p>
+      </div>
+      <div class="terminals"></div>
+      <div class="row">
+        <button class="add" disabled>Add another person</button>
+        <span class="count" role="status"></span>
+      </div>
+    </main>
+    <template>
+      <section class="terminal">
+        <header><span></span><button type="button">Disconnect</button></header>
+        <pre role="log" tabindex="0" aria-label="Chat"></pre>
+        <form><input autocomplete="off" autocapitalize="none" maxlength="1000" aria-label="Type here" placeholder="Type a name" /><button>Send</button></form>
+      </section>
+    </template>
+    <script src="wasm_exec.js"></script>
+    <script src="loader.js"></script>
+    <script>
+      const LIMIT = 10;
+      const list = document.querySelector(".terminals");
+      const add = document.querySelector(".add");
+      let made = 0;
+
+      function count() {
+        const open = list.children.length;
+        document.querySelector(".count").textContent = open >= LIMIT ? "The server takes ten people at most." : "";
+        add.disabled = open > LIMIT;
+      }
+
+      function join(name) {
+        const box = document.querySelector("template").content.firstElementChild.cloneNode(true);
+        const screen = box.querySelector("pre");
+        const input = box.querySelector("input");
+        const show = (text) => {
+          const atEnd = screen.scrollHeight - screen.scrollTop - screen.clientHeight < 40;
+          screen.append(text);
+          if (atEnd) screen.scrollTop = screen.scrollHeight;
+        };
+        box.querySelector("header span").textContent = `Terminal ${(made += 1)}`;
+        list.append(box);
+
+        const connection = netcatConnect(show, () => {
+          show("\n(connection closed)\n");
+          input.disabled = box.querySelector("form button").disabled = true;
+          const button = box.querySelector("header button");
+          button.textContent = "Close";
+          button.onclick = () => { box.remove(); count(); };
+        });
+        const send = (text) => {
+          show(`${text}\n`);
+          connection.send(`${text}\n`);
+          input.placeholder = "Type a message";
+        };
+        box.querySelector("header button").onclick = () => connection.close();
+        box.querySelector("form").onsubmit = (event) => {
+          event.preventDefault();
+          if (!input.value.trim()) return;
+          send(input.value.trim());
+          input.value = "";
+        };
+        if (name) setTimeout(() => send(name), 300);
+        count();
+        return box;
+      }
+
+      add.onclick = () => join().querySelector("input").focus();
+      startGo("netcatReady", () => {
+        add.disabled = false;
+        join("Amina");
+        setTimeout(() => join(), 700);
+      });
+    </script>
+  </body>
+</html>

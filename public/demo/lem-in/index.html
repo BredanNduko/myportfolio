@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head><script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lem-in</title>
+    <meta name="description" content="Moves a colony of ants through a maze in as few turns as possible. Written in Go." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23680a17'/><g fill='white'><circle cx='9' cy='16' r='4'/><circle cx='16' cy='16' r='3'/><circle cx='23' cy='16' r='4.500'/></g></svg>" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .bench { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1rem; align-items: start; }
+      .farm { padding: 0; overflow: hidden; }
+      .farm svg { display: block; width: 100%; height: clamp(20rem, 58vh, 34rem); }
+      .bar { display: grid; gap: 0.75rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); }
+      .bar input { min-height: 2rem; padding: 0; accent-color: var(--blood); }
+      .turn { font-weight: 600; font-variant-numeric: tabular-nums; }
+      .side { display: grid; gap: 1rem; }
+      .side form { display: grid; gap: 0.875rem; }
+      .side textarea { height: 15rem; }
+      .side .screen { max-height: 14rem; }
+      .side .screen b { display: block; margin-inline: -1rem; padding-inline: 1rem; background: var(--blood); font-weight: 400; }
+      line { stroke: #a4a9b0; stroke-width: 0.05; }
+      .room { fill: #fff; stroke: var(--ink); stroke-width: 0.045; }
+      .room.start { fill: var(--ink); }
+      .room.end { fill: var(--blood); stroke: var(--blood); }
+      .name { font: 600 0.3px Text, sans-serif; text-anchor: middle; dominant-baseline: central; fill: var(--ink); }
+      .name.on-dark { fill: #fff; }
+      .ant { fill: var(--blood); stroke: #fff; stroke-width: 0.03; }
+      @media (max-width: 58rem) { .bench { grid-template-columns: minmax(0, 1fr); } .farm svg { height: 24rem; } }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="intro">
+        <h1>Lem-in</h1>
+        <p>A colony has to get from one side of its nest to the other. Each room holds one ant, and each tunnel takes one ant per turn. This Go program finds the routes that need the fewest turns.</p>
+        <p><a href="https://github.com/BredanNduko/Lem-in">See the code</a></p>
+      </div>
+      <div class="bench">
+        <section class="card farm" aria-label="The nest">
+          <svg role="img" aria-label="Map of rooms and tunnels"></svg>
+          <div class="bar">
+            <label><span class="turn" role="status">Loading…</span><input type="range" min="0" value="0" step="1" disabled /></label>
+            <div class="row"><button class="play" disabled>Play</button><button class="quiet back" disabled>Back a turn</button><button class="quiet next" disabled>Next turn</button></div>
+          </div>
+        </section>
+        <div class="side">
+          <form class="card">
+            <label>Nest
+              <select>
+                <option value="example00.txt">Small, 4 ants</option>
+                <option value="example01.txt" selected>Three ways out, 10 ants</option>
+                <option value="example02.txt">Shortcut, 20 ants</option>
+                <option value="example03.txt">Crossroads, 4 ants</option>
+                <option value="example04.txt">Two gates, 9 ants</option>
+                <option value="example05.txt">Large nest, 9 ants</option>
+              </select>
+            </label>
+            <label>Map<textarea class="mono" spellcheck="false" aria-describedby="help"></textarea></label>
+            <p id="help" style="color: var(--soft); font-size: 0.9375rem">Change it if you like: the number of ants, rooms as “name x y”, then tunnels as “name-name”.</p>
+            <button disabled>Find the way</button>
+            <p class="problem" hidden role="alert"></p>
+          </form>
+          <section class="card" style="display: grid; gap: 0.625rem"><h2>What the program prints</h2><div class="screen" tabindex="0"></div></section>
+        </div>
+      </div>
+    </main>
+    <script src="wasm_exec.js"></script>
+    <script src="loader.js"></script>
+    <script>
+      const $ = (selector) => document.querySelector(selector);
+      const svg = $("svg"), slider = $("input[type=range]"), play = $(".play");
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let farm, frames = [], turn = 0, timer = 0;
+
+      const shape = (tag, attributes, text) => {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+
+      function draw() {
+        const xs = farm.rooms.map((r) => r.x), ys = farm.rooms.map((r) => r.y);
+        const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+        // Maps use very different scales, so fit every one into the same space.
+        const width = 14, height = 8;
+        const place = (r) => [
+          x1 === x0 ? width / 2 : ((r.x - x0) / (x1 - x0)) * width,
+          y1 === y0 ? height / 2 : ((r.y - y0) / (y1 - y0)) * height,
+        ];
+        farm.at = Object.fromEntries(farm.rooms.map((r) => [r.name, place(r)]));
+        svg.setAttribute("viewBox", `-1 -1 ${width + 2} ${height + 2}`);
+        svg.replaceChildren();
+        for (const [a, b] of farm.links) {
+          const [ax, ay] = farm.at[a], [bx, by] = farm.at[b];
+          svg.append(shape("line", { x1: ax, y1: ay, x2: bx, y2: by }));
+        }
+        for (const room of farm.rooms) {
+          const [x, y] = farm.at[room.name];
+          const kind = room.name === farm.start ? "start" : room.name === farm.end ? "end" : "";
+          svg.append(shape("circle", { class: `room ${kind}`, cx: x, cy: y, r: kind ? 0.52 : 0.4 }));
+          const label = shape("text", { class: `name ${kind ? "on-dark" : ""}`, x, y }, room.name);
+          const size = Math.min(0.32, (kind ? 1.5 : 1.15) / Math.max(room.name.length, 1));
+          label.style.fontSize = `${size}px`;
+          svg.append(label);
+        }
+        farm.dots = Array.from({ length: farm.ants }, () => {
+          const dot = shape("circle", { class: "ant", r: 0.24 });
+          if (!calm) dot.style.transition = "transform .45s ease-in-out";
+          svg.append(dot);
+          return dot;
+        });
+      }
+
+      function show(next) {
+        turn = Math.max(0, Math.min(frames.length - 1, next));
+        frames[turn].forEach((room, ant) => {
+          const [x, y] = farm.at[room];
+          const resting = room === farm.start || room === farm.end;
+          farm.dots[ant].style.transform = `translate(${x}px, ${y}px)`;
+          farm.dots[ant].style.opacity = resting ? 0 : 1;
+        });
+        const home = frames[turn].filter((room) => room === farm.end).length;
+        slider.value = turn;
+        $(".turn").textContent = `Turn ${turn} of ${frames.length - 1}. ${home} of ${farm.ants} ants across.`;
+        $(".back").disabled = turn === 0;
+        $(".next").disabled = turn === frames.length - 1;
+        const screen = $(".screen");
+        [...screen.children].forEach((line, i) => line.replaceChildren(i === turn - 1 ? Object.assign(document.createElement("b"), { textContent: line.dataset.text }) : line.dataset.text));
+        const active = screen.children[turn - 1];
+        screen.scrollTop = active ? active.offsetTop - screen.offsetTop - 60 : 0;
+        if (turn === frames.length - 1) stop();
+      }
+      function stop() { clearInterval(timer); timer = 0; play.textContent = turn === frames.length - 1 ? "Play again" : "Play"; }
+      function start() {
+        if (turn === frames.length - 1) show(0);
+        timer = setInterval(() => show(turn + 1), 700);
+        play.textContent = "Pause";
+        show(turn + 1);
+      }
+
+      function run(playNow) {
+        clearInterval(timer); timer = 0;
+        const result = lemIn($("textarea").value);
+        const problem = $("form .problem");
+        problem.hidden = !result.error;
+        if (result.error) { problem.textContent = result.error.replace("ERROR: ", "The program says: "); return; }
+        if (result.ants > 300) { problem.hidden = false; problem.textContent = "The drawing handles up to 300 ants. The program itself can take more."; return; }
+        farm = result;
+        const lines = farm.output.split("\n");
+        frames = [Array(farm.ants).fill(farm.start)];
+        for (const line of lines) {
+          const next = [...frames.at(-1)];
+          for (const word of line.split(" ")) {
+            const cut = word.indexOf("-");
+            next[Number(word.slice(1, cut)) - 1] = word.slice(cut + 1);
+          }
+          frames.push(next);
+        }
+        $(".screen").replaceChildren(...lines.map((text) => Object.assign(document.createElement("div"), { textContent: text })));
+        [...$(".screen").children].forEach((line, i) => (line.dataset.text = lines[i]));
+        draw();
+        slider.max = frames.length - 1;
+        slider.disabled = play.disabled = false;
+        show(0);
+        play.textContent = "Play";
+        if (playNow) start();
+      }
+      async function load(name, playNow) {
+        const response = await fetch(`examples/${name}`);
+        $("textarea").value = (await response.text()).trim();
+        run(playNow);
+      }
+
+      play.onclick = () => (timer ? stop() : start());
+      $(".back").onclick = () => { stop(); show(turn - 1); };
+      $(".next").onclick = () => { stop(); show(turn + 1); };
+      slider.oninput = () => { const to = Number(slider.value); stop(); show(to); };
+      $("select").onchange = (event) => load(event.target.value, true);
+      $("form").onsubmit = (event) => { event.preventDefault(); run(true); if (innerWidth < 928 && !$("form .problem:not([hidden])")) svg.scrollIntoView({ behavior: calm ? "instant" : "smooth", block: "center" }); };
+      startGo("lemInReady", () => { $("form button").disabled = false; load($("select").value, true); });
+    </script>
+  </body>
+</html>

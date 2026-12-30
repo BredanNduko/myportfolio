@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
-import { projects } from "@/data/projects";
+import { featuredProjects } from "@/data/projects";
 import { ExternalLinks } from "./external-links";
 import { ShotImage } from "./shot";
 
@@ -10,7 +10,7 @@ export function WorkAccordion() {
   const [active, setActive] = useState(0);
   return (
     <ul className="work">
-      {projects.map((project, index) => {
+      {featuredProjects.map((project, index) => {
         const open = index === active;
         return (
           <li key={project.slug} className="work-item" data-open={open}>

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { featuredProjects } from "@/data/projects";
 
 export function Footer() {
   return (
@@ -15,7 +15,7 @@ export function Footer() {
         <nav aria-label="Projects">
           <h2>Work</h2>
           <ul>
-            {projects.map((project) => (
+            {featuredProjects.map((project) => (
               <li key={project.slug}>
                 <Link to="/projects/$slug" params={{ slug: project.slug }}>
                   {project.title}

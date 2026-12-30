@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ExternalLinks } from "@/components/site/external-links";
 import { ShotImage } from "@/components/site/shot";
-import { projects, smallerProjects } from "@/data/projects";
+import { practice, projects, smallerProjects } from "@/data/projects";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/")({
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/projects/")({
     seo({
       title: "Projects | Bredan Nduko",
       description:
-        "Products and nonprofit websites built by Bredan Nduko: MyClassroom, DesignForge, WholesSync, Gilead Springs Foundation and more.",
+        "Every project by Bredan Nduko, with links to try them: MyClassroom, DesignForge, WholesSync, POS, Detecto and more.",
       path: "/projects",
     }),
   component: Projects,
@@ -31,6 +31,7 @@ function Projects() {
         <h1>Projects</h1>
         <p className="lead">
           Apps I built from the interface to the database, and websites for organisations in Kenya.
+          You can open every one of them. The demos use sample data that stays in your browser.
         </p>
         <div className="filters" role="group" aria-label="Filter projects">
           {filters.map((filter) => (
@@ -64,7 +65,7 @@ function Projects() {
       </ul>
       <section className="shell section">
         <h2>Smaller builds</h2>
-        <p className="lead">Side projects and exercises. The code for each one is on GitHub.</p>
+        <p className="lead">Side projects and tools. The code for each one is on GitHub.</p>
         <ul className="rows">
           {smallerProjects.map((project) => (
             <li key={project.title}>
@@ -72,6 +73,19 @@ function Projects() {
               <p>{project.detail}</p>
               <p className="rows-stack">{project.stack}</p>
               <ExternalLinks title={project.title} live={project.live} code={project.code} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="shell section">
+        <h2>Practice</h2>
+        <p className="lead">Exercises from my training. These links open the code on GitHub.</p>
+        <ul className="practice">
+          {practice.map((item) => (
+            <li key={item.title}>
+              <a href={item.url} target="_blank" rel="noreferrer">
+                {item.title}
+              </a>
             </li>
           ))}
         </ul>

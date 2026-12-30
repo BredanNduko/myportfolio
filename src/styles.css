@@ -936,6 +936,27 @@
     color: var(--ink-soft);
   }
 
+  .practice {
+    display: grid;
+    gap: 0 2.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .practice a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--blood);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .practice a:hover {
+    text-decoration-thickness: 2px;
+  }
+
   .external-links {
     display: flex;
     flex-wrap: wrap;
@@ -1183,6 +1204,10 @@
     .timeline > li {
       grid-template-columns: 14rem 1fr;
       gap: 2rem;
+    }
+
+    .practice {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .rows li {
