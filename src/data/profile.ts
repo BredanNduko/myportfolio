@@ -8,6 +8,8 @@ export const profile = {
   github: "https://github.com/BredanNduko",
   linkedin: "https://www.linkedin.com/in/bredannduko/",
   cv: "/Bredan_Nduko_CV.pdf",
+  /** This site is open source. */
+  source: "https://github.com/BredanNduko/myportfolio",
   siteUrl: "https://bredan-nduko.vercel.app",
   /**
    * Portrait for the hero and the about page. Put the file in /public and set, for example:

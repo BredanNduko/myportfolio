@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
+import { ExternalLinks } from "@/components/site/external-links";
 import { ShotImage } from "@/components/site/shot";
 import { projects, smallerProjects } from "@/data/projects";
 import { seo } from "@/lib/seo";
@@ -58,21 +58,20 @@ function Projects() {
               <p>{project.tagline}</p>
               <p className="tile-meta">{project.status}</p>
             </Link>
+            <ExternalLinks title={project.title} live={project.live?.url} code={project.code} />
           </li>
         ))}
       </ul>
       <section className="shell section">
         <h2>Smaller builds</h2>
-        <p className="lead">Exercises and side projects. Each one opens on GitHub.</p>
+        <p className="lead">Side projects and exercises. The code for each one is on GitHub.</p>
         <ul className="rows">
           {smallerProjects.map((project) => (
             <li key={project.title}>
-              <a href={project.url} target="_blank" rel="noreferrer">
-                <strong>{project.title}</strong>
-                <span>{project.detail}</span>
-                <span className="rows-stack">{project.stack}</span>
-                <ArrowUpRight aria-hidden="true" />
-              </a>
+              <h3>{project.title}</h3>
+              <p>{project.detail}</p>
+              <p className="rows-stack">{project.stack}</p>
+              <ExternalLinks title={project.title} live={project.live} code={project.code} />
             </li>
           ))}
         </ul>

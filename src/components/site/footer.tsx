@@ -57,7 +57,12 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="shell footer-end">© 2026 {profile.name}</p>
+      <p className="shell footer-end">
+        <span>© 2026 {profile.name}</span>
+        <a href={profile.source} target="_blank" rel="noreferrer">
+          This site is open source. See the code
+        </a>
+      </p>
     </footer>
   );
 }

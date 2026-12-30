@@ -134,7 +134,7 @@ export const projects: Project[] = [
       "A page explaining The Gilead Way, the foundation’s recovery model, step by step.",
       "The partner centre with photos, a map and directions.",
       "Event stories with a photo slideshow that works by keyboard.",
-      "Donation, team and impact pages.",
+      "Team and impact pages, with online giving to follow.",
     ],
     build: [
       "Contact details and centre information live in configuration files, so a detail is changed in one place.",
@@ -203,30 +203,57 @@ export const projects: Project[] = [
   },
 ];
 
-export const smallerProjects = [
+export type SmallProject = {
+  title: string;
+  detail: string;
+  stack: string;
+  code: string;
+  live?: string;
+};
+
+export const smallerProjects: SmallProject[] = [
+  {
+    title: "This website",
+    detail: "The site you’re reading. The code is open, so take a look at how it’s made.",
+    stack: "React, TanStack Start",
+    code: "https://github.com/BredanNduko/myportfolio",
+    live: "https://bredan-nduko.vercel.app",
+  },
+  {
+    title: "Guidely",
+    detail: "Answers questions from a set of documents and shows the sources it used.",
+    stack: "React, FastAPI, FAISS",
+    code: "https://github.com/BredanNduko/guidely-ai-assitant",
+  },
+  {
+    title: "Detecto",
+    detail: "Finds the people in a photo, draws a box around each one and keeps a history.",
+    stack: "React, FastAPI, YOLO",
+    code: "https://github.com/BredanNduko/detecto",
+  },
   {
     title: "Social network",
     detail: "Profiles, posts, groups and real-time chat over WebSockets.",
     stack: "Next.js, Go, SQLite",
-    url: "https://github.com/BredanNduko/social-network-mockup",
+    code: "https://github.com/BredanNduko/social-network-mockup",
   },
   {
     title: "Tithe Easy",
-    detail: "A small app that works out a tithe, splits a budget and keeps the history.",
+    detail: "Works out a tithe, splits a budget and keeps the history.",
     stack: "Flutter",
-    url: "https://github.com/BredanNduko/treebute",
+    code: "https://github.com/BredanNduko/treebute",
   },
   {
     title: "net-cat",
     detail: "A group chat server for the terminal that handles up to ten people at once.",
     stack: "Go",
-    url: "https://github.com/BredanNduko/net-cat",
+    code: "https://github.com/BredanNduko/net-cat",
   },
   {
     title: "Lem-in",
     detail: "Finds the fastest way to move ants through a maze of rooms and tunnels.",
     stack: "Go",
-    url: "https://github.com/BredanNduko/Lem-in",
+    code: "https://github.com/BredanNduko/Lem-in",
   },
 ];
 
