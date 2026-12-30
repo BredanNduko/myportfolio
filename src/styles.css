@@ -6,22 +6,23 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Palette: grays do the work and orange marks what you can act on. `ember` is the orange for dark
-  backgrounds, `rust` the deeper orange for text on light ones, `flame` for focus outlines, which
-  have to show on both. The shadcn tokens below map onto the same colours.
+  Palette: grays do the work and a blood-burgundy marks what you can act on. A red this deep has
+  almost no contrast with dark gray, so there it only appears as a solid button with white text.
+  Red lines and lettering sit on the light grays. The shadcn tokens below map onto these.
 */
 :root {
-  --slate: #47494e;
-  --slate-deep: #2c2e32;
+  --slate: #55585e;
+  --slate-deep: #2f3135;
   --steel: #7b8088;
   --silver: #cbced2;
+  --ash: #dddfe2;
   --mist: #f3f3f4;
   --ink: #1f2124;
   --ink-soft: #565a61;
   --line: #d6d8db;
-  --ember: #ffa552;
-  --rust: #ad4900;
-  --flame: #de6c0a;
+  --blood: #680a17;
+  --blood-deep: #46060f;
+  --focus: var(--blood);
 
   --radius: 0.75rem;
   --background: var(--mist);
@@ -42,7 +43,7 @@
   --destructive-foreground: #ffffff;
   --border: var(--line);
   --input: var(--line);
-  --ring: var(--rust);
+  --ring: var(--blood);
 
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
@@ -127,13 +128,13 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--flame);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--ember);
-    color: var(--slate-deep);
+    background: var(--blood);
+    color: #fff;
   }
 }
 
@@ -189,7 +190,7 @@
   }
 
   .prose li::marker {
-    color: var(--rust);
+    color: var(--blood);
   }
 
   .split {
@@ -212,9 +213,9 @@
     transform: none;
   }
 
-  /* On dark gray the focus outline needs the brighter orange. */
-  :is(.hero, .contact, .footer, .work-item, .lightbox) {
-    --flame: var(--ember);
+  /* The red can't be seen on dark gray, so the focus outline turns white there. */
+  :is(.hero, .footer, .work-item, .lightbox) {
+    --focus: #fff;
   }
 
   /* Buttons and links */
@@ -250,12 +251,12 @@
   }
 
   .button-bright {
-    background: var(--ember);
-    color: var(--slate-deep);
+    background: var(--blood);
+    color: #fff;
   }
 
   .button-bright:hover {
-    background: #fff;
+    background: var(--blood-deep);
   }
 
   .button-deep {
@@ -277,8 +278,12 @@
     color: #fff;
   }
 
-  .hero .button-line:hover,
-  .contact .button-line:hover {
+  :is(.hero, .work-body) .button-bright:hover {
+    background: #fff;
+    color: var(--blood);
+  }
+
+  .hero .button-line:hover {
     border-color: #fff;
     background: #fff;
     color: var(--slate-deep);
@@ -286,7 +291,7 @@
 
   .text-link {
     justify-self: start;
-    color: var(--rust);
+    color: var(--blood);
     font-weight: 650;
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -376,7 +381,7 @@
 
   .nav-panel a[aria-current] {
     background: var(--mist);
-    color: var(--rust);
+    color: var(--blood);
   }
 
   /* Hero */
@@ -484,7 +489,7 @@
   }
 
   .hero-facts dd {
-    color: #cbced2;
+    color: #e0e2e5;
     font-size: 1rem;
     line-height: 1.4;
   }
@@ -507,7 +512,7 @@
   }
 
   .hyacinth-flower {
-    fill: var(--ember);
+    fill: var(--blood);
   }
 
   /* Work accordion */
@@ -551,7 +556,7 @@
     display: flex;
     align-items: center;
     padding-inline: 1.35rem;
-    background: rgb(71 73 78 / 0.86);
+    background: rgb(85 88 94 / 0.88);
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 650;
@@ -561,7 +566,7 @@
   }
 
   .work-sliver:hover {
-    background: rgb(44 46 50 / 0.82);
+    background: rgb(47 49 53 / 0.85);
   }
 
   .work-sliver:focus-visible {
@@ -629,8 +634,8 @@
 
   .journey {
     padding-block: clamp(3.5rem, 3rem + 3vw, 6rem);
-    background: var(--slate);
-    color: #fff;
+    background: var(--ash);
+    color: var(--ink);
   }
 
   .route {
@@ -664,19 +669,19 @@
     left: -2px;
     width: 1.35rem;
     height: 1.35rem;
-    border: 5px solid var(--slate);
+    border: 5px solid var(--ash);
     border-radius: 999px;
-    background: #fff;
+    background: var(--slate);
     transform: translateX(-50%);
   }
 
   .route li[data-now="true"] .route-dot {
-    background: var(--ember);
-    box-shadow: 0 0 0 4px var(--ember);
+    background: var(--blood);
+    box-shadow: 0 0 0 4px var(--blood);
   }
 
   .route-when {
-    color: var(--silver);
+    color: var(--ink-soft);
     font-size: 1rem;
   }
 
@@ -685,7 +690,7 @@
   }
 
   .route-label p:last-child {
-    color: #e0e2e5;
+    color: var(--ink-soft);
     font-size: 1rem;
     line-height: 1.4;
   }
@@ -768,19 +773,19 @@
 
   .contact {
     padding-block: clamp(4.5rem, 4rem + 4vw, 8rem);
-    background: var(--slate);
-    color: #fff;
+    background: var(--ash);
+    color: var(--ink);
   }
 
   .contact .lead {
     margin-top: 1rem;
-    color: #e0e2e5;
+    color: var(--ink-soft);
   }
 
   .contact-email {
     display: inline-block;
     margin-top: 2.25rem;
-    color: var(--ember);
+    color: var(--blood);
     font-family: var(--font-display);
     font-size: clamp(1.45rem, 0.7rem + 3.7vw, 3.75rem);
     font-weight: 700;
@@ -792,7 +797,7 @@
   }
 
   .contact-email:hover {
-    color: #fff;
+    color: var(--blood-deep);
   }
 
   .contact-page .contact {
@@ -902,7 +907,7 @@
 
   .tile:hover img {
     border-color: var(--slate);
-    box-shadow: 0 0 0 4px var(--ember);
+    box-shadow: 0 0 0 4px var(--blood);
   }
 
   .tile h2 {
@@ -941,7 +946,7 @@
   }
 
   .rows a:hover strong {
-    color: var(--rust);
+    color: var(--blood);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -1077,7 +1082,8 @@
   }
 
   .lightbox-controls button:hover {
-    background: var(--ember);
+    background: var(--blood);
+    color: #fff;
   }
 
   .next {
@@ -1336,13 +1342,13 @@
     }
 
     .route-track {
-      stroke: var(--silver);
+      stroke: var(--steel);
       stroke-width: 6;
       opacity: 0.45;
     }
 
     .route-path {
-      stroke: var(--ember);
+      stroke: var(--blood);
       stroke-width: 6;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
