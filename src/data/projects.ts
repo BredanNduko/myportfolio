@@ -430,9 +430,10 @@ export const smallerProjects: SmallProject[] = [
   },
   {
     title: "Forum",
-    detail: "Posts, replies, likes and categories. Built by a team at Zone01 Kisumu.",
+    detail: "Posts, replies, likes and categories, built by a team of four at Zone01 Kisumu.",
     stack: "Go, SQLite",
     code: github("socialmedia-mockup"),
+    live: "/demo/forum/",
   },
   {
     title: "This website",
