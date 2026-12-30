@@ -1,5 +1,5 @@
 /**
- * The seam between the lake-green hero and the page: a mat of water hyacinth, the plant that
+ * The seam between the hero and the page: a mat of water hyacinth, the plant that
  * drifts across Lake Victoria at Kisumu. Positions come from a fixed-seed integer generator so
  * the server and the browser draw exactly the same leaves.
  */

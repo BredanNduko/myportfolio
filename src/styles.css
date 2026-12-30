@@ -6,19 +6,22 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Palette: Lake Victoria at Kisumu. Deep lake green, bright new leaf, and the lilac of water
-  hyacinth, on a cool mist white. The shadcn tokens below map onto the same colours.
+  Palette: grays do the work and orange marks what you can act on. `ember` is the orange for dark
+  backgrounds, `rust` the deeper orange for text on light ones, `flame` for focus outlines, which
+  have to show on both. The shadcn tokens below map onto the same colours.
 */
 :root {
-  --lake: #0c3b33;
-  --lake-deep: #082a25;
-  --leaf: #17704f;
-  --shoot: #8fe3a4;
-  --hyacinth: #a78fe0;
-  --mist: #f1f6f4;
-  --ink: #10231f;
-  --ink-soft: #48605a;
-  --line: #cbdad5;
+  --slate: #47494e;
+  --slate-deep: #2c2e32;
+  --steel: #7b8088;
+  --silver: #cbced2;
+  --mist: #f3f3f4;
+  --ink: #1f2124;
+  --ink-soft: #565a61;
+  --line: #d6d8db;
+  --ember: #ffa552;
+  --rust: #ad4900;
+  --flame: #de6c0a;
 
   --radius: 0.75rem;
   --background: var(--mist);
@@ -27,19 +30,19 @@
   --card-foreground: var(--ink);
   --popover: #ffffff;
   --popover-foreground: var(--ink);
-  --primary: var(--lake);
+  --primary: var(--slate);
   --primary-foreground: #ffffff;
-  --secondary: #e2ece8;
+  --secondary: #e5e6e9;
   --secondary-foreground: var(--ink);
-  --muted: #e2ece8;
+  --muted: #e5e6e9;
   --muted-foreground: var(--ink-soft);
-  --accent: #e2ece8;
+  --accent: #e5e6e9;
   --accent-foreground: var(--ink);
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
   --border: var(--line);
   --input: var(--line);
-  --ring: var(--leaf);
+  --ring: var(--rust);
 
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
@@ -124,13 +127,13 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--hyacinth);
+    outline: 3px solid var(--flame);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--hyacinth);
-    color: var(--lake-deep);
+    background: var(--ember);
+    color: var(--slate-deep);
   }
 }
 
@@ -186,7 +189,7 @@
   }
 
   .prose li::marker {
-    color: var(--leaf);
+    color: var(--rust);
   }
 
   .split {
@@ -207,6 +210,11 @@
 
   .skip:focus {
     transform: none;
+  }
+
+  /* On dark gray the focus outline needs the brighter orange. */
+  :is(.hero, .contact, .footer, .work-item, .lightbox) {
+    --flame: var(--ember);
   }
 
   /* Buttons and links */
@@ -242,8 +250,8 @@
   }
 
   .button-bright {
-    background: var(--shoot);
-    color: var(--lake-deep);
+    background: var(--ember);
+    color: var(--slate-deep);
   }
 
   .button-bright:hover {
@@ -251,12 +259,12 @@
   }
 
   .button-deep {
-    background: var(--lake);
+    background: var(--slate);
     color: #fff;
   }
 
   .button-deep:hover {
-    background: var(--leaf);
+    background: var(--slate-deep);
   }
 
   .button-line {
@@ -264,8 +272,8 @@
   }
 
   .button-line:hover {
-    border-color: var(--lake);
-    background: var(--lake);
+    border-color: var(--slate);
+    background: var(--slate);
     color: #fff;
   }
 
@@ -273,12 +281,12 @@
   .contact .button-line:hover {
     border-color: #fff;
     background: #fff;
-    color: var(--lake-deep);
+    color: var(--slate-deep);
   }
 
   .text-link {
     justify-self: start;
-    color: var(--leaf);
+    color: var(--rust);
     font-weight: 650;
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -307,8 +315,8 @@
     background: #fff;
     color: var(--ink);
     box-shadow:
-      0 0 0 1px rgb(8 42 37 / 0.08),
-      0 10px 30px -12px rgb(8 42 37 / 0.35);
+      0 0 0 1px rgb(31 33 36 / 0.08),
+      0 10px 30px -12px rgb(31 33 36 / 0.35);
     pointer-events: auto;
   }
 
@@ -340,7 +348,7 @@
     width: 2.9rem;
     height: 2.9rem;
     border-radius: 999px;
-    background: var(--lake);
+    background: var(--slate);
     color: #fff;
   }
 
@@ -368,7 +376,7 @@
 
   .nav-panel a[aria-current] {
     background: var(--mist);
-    color: var(--leaf);
+    color: var(--rust);
   }
 
   /* Hero */
@@ -376,7 +384,7 @@
   .hero {
     position: relative;
     padding-top: 7.5rem;
-    background: var(--lake);
+    background: var(--slate);
     color: #fff;
   }
 
@@ -395,7 +403,7 @@
   .hero-lead {
     max-width: 33rem;
     margin-top: 1.5rem;
-    color: #cfe5dc;
+    color: #e0e2e5;
     font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
     line-height: 1.5;
   }
@@ -476,7 +484,7 @@
   }
 
   .hero-facts dd {
-    color: #b5d3c8;
+    color: #cbced2;
     font-size: 1rem;
     line-height: 1.4;
   }
@@ -490,7 +498,7 @@
   }
 
   .hyacinth-far {
-    fill: var(--leaf);
+    fill: var(--steel);
     animation: drift 17s ease-in-out infinite alternate-reverse;
   }
 
@@ -499,7 +507,7 @@
   }
 
   .hyacinth-flower {
-    fill: var(--hyacinth);
+    fill: var(--ember);
   }
 
   /* Work accordion */
@@ -515,7 +523,7 @@
     overflow: hidden;
     height: 4.25rem;
     border-radius: 1.1rem;
-    background: var(--lake);
+    background: var(--slate);
     color: #fff;
     transition: height 0.5s var(--ease);
   }
@@ -543,7 +551,7 @@
     display: flex;
     align-items: center;
     padding-inline: 1.35rem;
-    background: rgb(12 59 51 / 0.86);
+    background: rgb(71 73 78 / 0.86);
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 650;
@@ -553,7 +561,7 @@
   }
 
   .work-sliver:hover {
-    background: rgb(23 112 79 / 0.8);
+    background: rgb(44 46 50 / 0.82);
   }
 
   .work-sliver:focus-visible {
@@ -569,7 +577,7 @@
     gap: 1rem;
     height: 14.25rem;
     padding: 1.35rem;
-    background: var(--lake);
+    background: var(--slate);
     animation: body-in 0.45s 0.12s var(--ease) backwards;
   }
 
@@ -581,7 +589,7 @@
   .work-body p {
     max-width: 34rem;
     margin-top: 0.4rem;
-    color: #cfe5dc;
+    color: #e0e2e5;
     line-height: 1.45;
   }
 
@@ -598,8 +606,8 @@
   .marquee {
     overflow: hidden;
     padding-block: 1.1rem;
-    background: var(--hyacinth);
-    color: var(--lake-deep);
+    background: var(--silver);
+    color: var(--slate-deep);
   }
 
   .marquee-track {
@@ -621,7 +629,7 @@
 
   .journey {
     padding-block: clamp(3.5rem, 3rem + 3vw, 6rem);
-    background: var(--lake);
+    background: var(--slate);
     color: #fff;
   }
 
@@ -641,7 +649,7 @@
   .route li {
     position: relative;
     padding: 0 0 2rem 2.25rem;
-    border-left: 4px solid var(--leaf);
+    border-left: 4px solid var(--steel);
     margin-left: 0.6rem;
   }
 
@@ -656,19 +664,19 @@
     left: -2px;
     width: 1.35rem;
     height: 1.35rem;
-    border: 5px solid var(--lake);
+    border: 5px solid var(--slate);
     border-radius: 999px;
     background: #fff;
     transform: translateX(-50%);
   }
 
   .route li[data-now="true"] .route-dot {
-    background: var(--shoot);
-    box-shadow: 0 0 0 4px var(--shoot);
+    background: var(--ember);
+    box-shadow: 0 0 0 4px var(--ember);
   }
 
   .route-when {
-    color: var(--shoot);
+    color: var(--silver);
     font-size: 1rem;
   }
 
@@ -677,7 +685,7 @@
   }
 
   .route-label p:last-child {
-    color: #cfe5dc;
+    color: #e0e2e5;
     font-size: 1rem;
     line-height: 1.4;
   }
@@ -731,7 +739,7 @@
     border: 1px solid var(--line);
     border-radius: 0.4rem;
     background: #fff;
-    box-shadow: 0 26px 50px -28px rgb(8 42 37 / 0.5);
+    box-shadow: 0 26px 50px -28px rgb(31 33 36 / 0.5);
     transform: rotate(-2.5deg);
     transition: transform 0.35s var(--ease);
   }
@@ -760,19 +768,19 @@
 
   .contact {
     padding-block: clamp(4.5rem, 4rem + 4vw, 8rem);
-    background: var(--lake);
+    background: var(--slate);
     color: #fff;
   }
 
   .contact .lead {
     margin-top: 1rem;
-    color: #cfe5dc;
+    color: #e0e2e5;
   }
 
   .contact-email {
     display: inline-block;
     margin-top: 2.25rem;
-    color: var(--shoot);
+    color: var(--ember);
     font-family: var(--font-display);
     font-size: clamp(1.45rem, 0.7rem + 3.7vw, 3.75rem);
     font-weight: 700;
@@ -796,8 +804,8 @@
 
   .footer {
     padding-block: 3.5rem 2rem;
-    background: var(--lake-deep);
-    color: #b5d3c8;
+    background: var(--slate-deep);
+    color: #cbced2;
   }
 
   .footer-grid {
@@ -864,12 +872,12 @@
   }
 
   .filters button:hover {
-    border-color: var(--lake);
+    border-color: var(--slate);
   }
 
   .filters button[aria-pressed="true"] {
-    border-color: var(--lake);
-    background: var(--lake);
+    border-color: var(--slate);
+    background: var(--slate);
     color: #fff;
   }
 
@@ -893,8 +901,8 @@
   }
 
   .tile:hover img {
-    border-color: var(--leaf);
-    box-shadow: 0 0 0 4px var(--shoot);
+    border-color: var(--slate);
+    box-shadow: 0 0 0 4px var(--ember);
   }
 
   .tile h2 {
@@ -909,7 +917,7 @@
   }
 
   .tile .tile-meta {
-    color: var(--leaf);
+    color: var(--ink);
     font-weight: 600;
   }
 
@@ -933,7 +941,7 @@
   }
 
   .rows a:hover strong {
-    color: var(--leaf);
+    color: var(--rust);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -1031,7 +1039,7 @@
   }
 
   .lightbox::backdrop {
-    background: rgb(8 42 37 / 0.93);
+    background: rgb(31 33 36 / 0.93);
   }
 
   .lightbox[open] {
@@ -1069,19 +1077,19 @@
   }
 
   .lightbox-controls button:hover {
-    background: var(--shoot);
+    background: var(--ember);
   }
 
   .next {
     display: block;
     padding-block: 3.5rem;
-    background: var(--lake);
+    background: var(--slate);
     color: #fff;
     transition: background-color 0.25s;
   }
 
   .next:hover {
-    background: var(--leaf);
+    background: var(--slate-deep);
   }
 
   .next .shell {
@@ -1092,7 +1100,7 @@
   }
 
   .next p {
-    color: #cfe5dc;
+    color: #e0e2e5;
   }
 
   .next svg {
@@ -1136,7 +1144,7 @@
   }
 
   .timeline-when {
-    color: var(--leaf);
+    color: var(--ink-soft);
     font-weight: 600;
   }
 
@@ -1221,7 +1229,7 @@
     }
 
     .nav-link[aria-current] {
-      background: #dcebe5;
+      background: #e5e6e9;
     }
 
     .nav-cv {
@@ -1231,13 +1239,13 @@
       min-height: 2.9rem;
       padding-inline: 1.2rem;
       border-radius: 999px;
-      background: var(--lake);
+      background: var(--slate);
       color: #fff;
       font-weight: 650;
     }
 
     .nav-cv:hover {
-      background: var(--leaf);
+      background: var(--slate-deep);
     }
 
     .nav-cv svg {
@@ -1328,13 +1336,13 @@
     }
 
     .route-track {
-      stroke: var(--leaf);
+      stroke: var(--silver);
       stroke-width: 6;
       opacity: 0.45;
     }
 
     .route-path {
-      stroke: var(--shoot);
+      stroke: var(--ember);
       stroke-width: 6;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
