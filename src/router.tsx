@@ -8,6 +8,8 @@ export function getRouter() {
   const router = createRouter({
     routeTree,
     scrollRestoration: true,
+    defaultPreload: "intent",
+    defaultViewTransition: true,
     context: { queryClient },
   });
   return router;

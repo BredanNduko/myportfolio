@@ -1,32 +1,50 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageIntro } from "@/components/sections/page-intro";
-import { CvPanel } from "@/components/sections/cv-panel";
+import { Download, ExternalLink } from "lucide-react";
+import { profile } from "@/data/profile";
+import { seo } from "@/lib/seo";
+
 export const Route = createFileRoute("/cv")({
-  head: () => ({
-    meta: [
-      { title: "Curriculum Vitae | Bredan Nduko" },
-      {
-        name: "description",
-        content: "Curriculum vitae preview for Bredan Nduko, Full-Stack Developer based in Kenya.",
-      },
-      { property: "og:title", content: "Curriculum Vitae | Bredan Nduko" },
-      {
-        property: "og:description",
-        content: "CV and technical profile for full-stack developer Bredan Nduko.",
-      },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/cv" }],
-  }),
-  component: () => (
-    <>
-      <PageIntro
-        index="06 / CV"
-        title="A concise record of the work and learning."
-        description="Verified CV content and downloadable files will live here without inflated claims or invented history."
-      />
-      <CvPanel full />
-    </>
-  ),
+  head: () =>
+    seo({
+      title: "CV | Bredan Nduko",
+      description: "Read or download the CV of Bredan Nduko, full-stack developer in Nairobi.",
+      path: "/cv",
+    }),
+  component: Cv,
 });
+
+function Cv() {
+  return (
+    <div className="page">
+      <header className="shell page-head">
+        <h1>My CV</h1>
+        <p className="lead">Updated December 2026. Two pages.</p>
+        <div className="actions">
+          <a href={profile.cv} download className="button button-deep">
+            <Download aria-hidden="true" />
+            Download PDF
+          </a>
+          <a href={profile.cv} target="_blank" rel="noreferrer" className="button button-line">
+            <ExternalLink aria-hidden="true" />
+            Open in a new tab
+          </a>
+        </div>
+      </header>
+      <div className="shell cv-pages">
+        <img
+          src="/cv-page-1.webp"
+          width={1403}
+          height={1815}
+          alt="CV page 1: summary, technical skills and selected projects. The PDF has selectable text."
+        />
+        <img
+          src="/cv-page-2.webp"
+          width={1403}
+          height={1815}
+          alt="CV page 2: experience, education and languages. The PDF has selectable text."
+          loading="lazy"
+        />
+      </div>
+    </div>
+  );
+}
