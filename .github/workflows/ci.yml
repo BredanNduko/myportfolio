@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   verify:
-    name: Format, lint, typecheck & build
+    name: Format, lint, build & typecheck
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -41,11 +41,12 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Typecheck
-        run: npm run typecheck
-
+      # The build writes src/routeTree.gen.ts (not committed), which the type check needs.
       - name: Build
         run: npm run build
+
+      - name: Typecheck
+        run: npm run typecheck
 
       # The production bundle (client + Nitro server) is what deployment consumes,
       # so failing the job when it is missing keeps a broken build from shipping.
