@@ -58,7 +58,9 @@ export function Footer() {
         </nav>
       </div>
       <p className="shell footer-end">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
         <a href={profile.source} target="_blank" rel="noreferrer">
           This site is open source. See the code
         </a>
