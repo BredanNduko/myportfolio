@@ -413,14 +413,11 @@
   }
 
   .hero-photo {
-    align-self: end;
-    width: 100%;
-    max-width: 30rem;
-    aspect-ratio: 9 / 10;
-    justify-self: center;
-    border-radius: 48% 48% 1.25rem 1.25rem / 38% 38% 1.25rem 1.25rem;
-    object-fit: cover;
-    object-position: 50% 20%;
+    width: clamp(7rem, 5.5rem + 5vw, 9.5rem);
+    height: auto;
+    margin-bottom: 1.5rem;
+    border: 4px solid #fff;
+    border-radius: 50%;
   }
 
   .hero-screens {
@@ -1151,11 +1148,9 @@
 
   .about-head img {
     width: 100%;
-    max-width: 27rem;
-    aspect-ratio: 4 / 5;
-    border-radius: 1.1rem;
-    object-fit: cover;
-    object-position: 50% 20%;
+    max-width: 22rem;
+    height: auto;
+    border-radius: 50%;
   }
 
   .timeline {

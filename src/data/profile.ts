@@ -11,12 +11,11 @@ export const profile = {
   /** This site is open source. */
   source: "https://github.com/BredanNduko/myportfolio",
   siteUrl: "https://bredan-nduko.vercel.app",
-  /**
-   * Portrait for the hero and the about page. Put the file in /public and set, for example:
-   * { src: "/bredan.webp", alt: "Bredan Nduko" }
-   * While this is null the hero shows recent project screens instead.
-   */
-  photo: null as Photo | null,
+  /** Round portrait above the introduction and on the about page. The file is in /public. */
+  photo: {
+    src: "/bredan-nduko.webp",
+    alt: "Bredan Nduko smiling, in a blue suit and red tie",
+  } as Photo | null,
 };
 
 export const facts = [

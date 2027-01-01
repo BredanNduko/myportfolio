@@ -10,7 +10,7 @@ export const Route = createFileRoute("/projects/")({
     seo({
       title: "Projects | Bredan Nduko",
       description:
-        "Every project by Bredan Nduko, with links to try them: DesignForge, Gilead Springs Foundation, Urban Hope Afrique and more.",
+        "Every project by Bredan Nduko, with links to try them: Gilead Springs Foundation, Urban Hope Afrique, DesignForge and more.",
       path: "/projects",
     }),
   component: Projects,

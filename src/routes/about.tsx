@@ -41,7 +41,7 @@ function About() {
           <ProfileLinks />
         </div>
         {profile.photo && (
-          <img src={profile.photo.src} alt={profile.photo.alt} width={900} height={1100} />
+          <img src={profile.photo.src} alt={profile.photo.alt} width={720} height={720} />
         )}
       </header>
       <section className="shell section">

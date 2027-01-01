@@ -7,7 +7,7 @@ import { ProfileLinks } from "./profile-links";
 import { RisingText } from "./rising-text";
 import { ShotImage } from "./shot";
 
-const screens = ["designforge", "gilead-springs", "urban-hope-afrique"] as const;
+const screens = ["urban-hope-afrique", "gilead-springs", "god-cra"] as const;
 
 function Screens() {
   return (
@@ -35,8 +35,17 @@ export function Hero() {
     <section className="hero">
       <div className="shell hero-grid">
         <div className="hero-copy">
+          {profile.photo && (
+            <img
+              src={profile.photo.src}
+              alt={profile.photo.alt}
+              className="hero-photo"
+              width={720}
+              height={720}
+            />
+          )}
           <h1>
-            <RisingText lines={["Hi, I’m Bredan Nduko."]} />
+            <RisingText lines={["Hi, I’m", "Bredan Nduko."]} />
           </h1>
           <p className="hero-lead">
             I’m a full-stack software developer whose creative and technical journey spans graphic
@@ -61,17 +70,7 @@ export function Hero() {
           </div>
           <ProfileLinks />
         </div>
-        {profile.photo ? (
-          <img
-            src={profile.photo.src}
-            alt={profile.photo.alt}
-            className="hero-photo"
-            width={900}
-            height={1100}
-          />
-        ) : (
-          <Screens />
-        )}
+        <Screens />
       </div>
       <dl className="shell hero-facts">
         {facts.map((fact) => (
