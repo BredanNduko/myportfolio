@@ -26,43 +26,6 @@ export const isDemo = (url: string) => url.startsWith("/demo/");
 
 export const projects: Project[] = [
   {
-    slug: "myclassroom",
-    title: "MyClassroom",
-    tagline: "One place for a lecturer and a class to share notes, set work and give grades.",
-    kind: "Product",
-    year: "2026",
-    status: "Working. The demo has sample classes.",
-    role: "Full-stack developer",
-    featured: true,
-    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express", "SQLite"],
-    intro: [
-      "Class updates often end up spread across chat groups, email and paper. MyClassroom puts the notes, deadlines, submissions and feedback for each class in one app.",
-      "Lecturers and students sign in to different dashboards. A lecturer sees the classes they teach, and a student sees the classes they joined.",
-    ],
-    features: [
-      "Lecturers create classes, upload notes, post announcements and set assignments.",
-      "Students enrol, submit work with or without a file, and see every grade and comment.",
-      "Lecturers can see who has submitted, download the files and grade with feedback.",
-      "Students rate each class anonymously, and lecturers see the results.",
-      "Students keep a personal to-do list with priorities.",
-    ],
-    build: [
-      "The React app talks to an Express API with token-based sign-in. Permissions are checked per class, so a lecturer can only change classes they own.",
-      "API tests run against an in-memory database on every push, through GitHub Actions.",
-    ],
-    shots: [
-      { file: "myclassroom-1", alt: "MyClassroom landing page: Your whole class, in one place" },
-      {
-        file: "myclassroom-2",
-        alt: "Student dashboard listing three classes with times and rooms",
-      },
-      { file: "myclassroom-3", alt: "Lecturer dashboard with class management tools" },
-      { file: "myclassroom-4", alt: "Pending assignments with due dates and submit buttons" },
-    ],
-    live: { url: "/demo/myclassroom/", label: "the demo" },
-    code: "https://github.com/BredanNduko/Myclassroom",
-  },
-  {
     slug: "designforge",
     title: "DesignForge",
     tagline: "A design tool in the browser: pick a template, edit it on a canvas, export it.",
@@ -155,35 +118,6 @@ export const projects: Project[] = [
     ],
     live: { url: "/demo/detecto/", label: "the demo" },
     code: "https://github.com/BredanNduko/detecto",
-  },
-  {
-    slug: "social-network",
-    title: "Social network",
-    tagline: "Posts, groups, events and live chat, with control over who sees what.",
-    kind: "Product",
-    year: "2026",
-    status: "Working. In the demo you can be any of four people.",
-    role: "Developer in a team at Zone01 Kisumu",
-    stack: ["Next.js", "React", "Go", "SQLite", "WebSockets", "Docker"],
-    intro: [
-      "A team project at Zone01 Kisumu. Each post can be public, for followers, or for a few people you choose, and private profiles decide who may follow them.",
-    ],
-    features: [
-      "Follow people, or send a request when their profile is private.",
-      "Start groups with their own posts, events and chat room.",
-      "Chat one to one or in a group, with messages that arrive live.",
-      "Answer follow and group requests from your notifications.",
-    ],
-    build: [
-      "The API and the WebSocket server are written in Go with SQLite, and the pages in Next.js. Every rule about who can see a post is checked on the server.",
-    ],
-    shots: [
-      { file: "social-network-1", alt: "A private chat between Alice and Bob" },
-      { file: "social-network-2", alt: "Posts in the feed with comments open" },
-      { file: "social-network-3", alt: "A group page showing an upcoming event" },
-    ],
-    live: { url: "/demo/social-network/", label: "the demo" },
-    code: "https://github.com/BredanNduko/social-network-mockup",
   },
   {
     slug: "mathe",

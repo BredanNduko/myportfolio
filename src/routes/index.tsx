@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
     seo({
       title: "Bredan Nduko | Full-stack developer in Nairobi",
       description:
-        "Bredan Nduko builds web apps for classrooms, shops and charities with React, TypeScript and Node.js. See the projects and download the CV.",
+        "Bredan Nduko is a full-stack software developer in Nairobi, working with React, TypeScript and Node.js. See the projects and download the CV.",
       path: "/",
     }),
   component: Home,
