@@ -391,6 +391,10 @@
     line-height: 1.5;
   }
 
+  .hero-lead + .hero-lead {
+    margin-top: 1rem;
+  }
+
   .rise-line {
     display: block;
   }

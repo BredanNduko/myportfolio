@@ -36,13 +36,18 @@ export function Hero() {
       <div className="shell hero-grid">
         <div className="hero-copy">
           <h1>
-            <RisingText
-              lines={["I’m Bredan.", "I build web apps for classrooms, shops and charities."]}
-            />
+            <RisingText lines={["Hi, I’m Bredan Nduko."]} />
           </h1>
           <p className="hero-lead">
-            Full-stack developer in Nairobi, strongest in React and TypeScript. I’m training at
-            Zone01 Kisumu, with a degree in business and IT behind me.
+            I’m a full-stack software developer whose creative and technical journey spans graphic
+            design, UI/UX, frontend development for web and mobile, system design, backend
+            development and integration, game development, and all sorts of other software
+            adventures.
+          </p>
+          <p className="hero-lead">
+            Life is an adventure, and I enjoy every minute of creative expression. Whether it’s
+            building something meaningful, experimenting with a new idea, or simply doing something
+            for the fun of it, I’m always up for it. Because why not? 😄
           </p>
           <div className="actions">
             <Link to="/projects" className="button button-bright">
