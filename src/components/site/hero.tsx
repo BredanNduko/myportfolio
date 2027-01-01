@@ -7,7 +7,7 @@ import { ProfileLinks } from "./profile-links";
 import { RisingText } from "./rising-text";
 import { ShotImage } from "./shot";
 
-const screens = ["urban-hope-afrique", "gilead-springs", "god-cra"] as const;
+const screens = ["urban-hope-afrique", "gilead-springs", "stalk-quil"] as const;
 
 function Screens() {
   return (

@@ -88,30 +88,6 @@ export const projects: Project[] = [
     live: { url: "https://urban-hope-afrique.vercel.app/", label: "urban-hope-afrique.vercel.app" },
   },
   {
-    slug: "god-cra",
-    title: "God’s Charity Relief Agency",
-    tagline: "A website and staff dashboard for a Kenyan community relief agency.",
-    kind: "Nonprofit site",
-    year: "2026",
-    status: "Landing page online. More pages to follow.",
-    role: "Developer",
-    featured: true,
-    stack: ["React", "TypeScript", "TanStack Router", "Tailwind CSS", "Supabase", "Vitest"],
-    intro: [
-      "God CRA works with communities in Kenya on water, learning and family support. The site introduces the agency, and a private dashboard helps staff handle requests.",
-    ],
-    features: [
-      "A landing page covering the agency’s work and approach.",
-      "Forms for requesting support, booking a visit and getting involved, built and ready to open.",
-      "A staff dashboard to search, filter and export applications.",
-    ],
-    build: [
-      "The site is static, and Supabase handles data and staff sign-in. Database rules decide who can read what.",
-    ],
-    shots: [{ file: "god-cra-1", alt: "God’s Charity Relief Agency home page" }],
-    live: { url: "https://godcra.vercel.app/", label: "godcra.vercel.app" },
-  },
-  {
     slug: "stalk-quil",
     title: "Stalk Quil",
     tagline: "A blog with its own writing desk, for people who like long reads.",
