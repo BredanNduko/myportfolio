@@ -5,7 +5,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
  * such as a group inside the social network after a refresh. Go back to the start of that demo.
  */
 const DEMOS =
-  /^(designforge|detecto|go-reloaded|guidely|kura-safi|leave|lem-in|mathe|myclassroom|net-cat|pos|social-network|tithe-easy|wholessync)\/./;
+  /^(designforge|detecto|go-reloaded|guidely|kura-safi|leave|lem-in|mathe|myclassroom|net-cat|social-network|tithe-easy)\/./;
 
 export const Route = createFileRoute("/demo/$")({
   beforeLoad: ({ params }) => {

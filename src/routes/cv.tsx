@@ -19,7 +19,7 @@ function Cv() {
     <div className="page">
       <header className="shell page-head">
         <h1>My CV</h1>
-        <p className="lead">Updated December 2026. Two pages.</p>
+        <p className="lead">Updated January 2027. Two pages.</p>
         <div className="actions">
           <a href={profile.cv} download className="button button-deep">
             <Download aria-hidden="true" />
